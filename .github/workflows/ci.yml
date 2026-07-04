@@ -18,7 +18,9 @@ jobs:
       - name: Start the system-under-test
         run: |
           node api/server.js &
-          npx --yes wait-on http://localhost:3000/health
+          # http-get:// forces a GET (plain http:// sends HEAD); -t fails fast
+          # instead of hanging forever if the server never comes up.
+          npx --yes wait-on -t 30000 http-get://localhost:3000/health
 
       - name: Install k6
         uses: grafana/setup-k6-action@v1
