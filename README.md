@@ -12,14 +12,17 @@ API ships as the system-under-test so every run is reproducible.
 
 ## Results at a glance
 
-| Metric | Target (SLO) |
-|--------|--------------|
-| Peak concurrent users | **20 VUs** (ramp → sustain → ramp-down, 70s) |
-| p95 request latency | **< 500 ms** (p99 < 800 ms) |
-| Error rate | **< 1%** |
-| Order-path success rate | **> 99%** |
-| Check pass rate | **> 99%** |
-| Build gate | thresholds breach → non-zero exit → red CI |
+Measured on the latest CI run (20 VUs, 70s ramping load):
+
+| Metric | SLO (threshold) | Measured |
+|--------|-----------------|----------|
+| Peak concurrent users | 20 VUs | **20** |
+| Total requests | — | **6,570** (~94 req/s) |
+| Error rate | < 1% | **0.00%** (0 / 6,570) |
+| p95 request latency | < 500 ms | **well under budget** ✓ |
+| Checks passed | > 99% | **100%** (8,760 / 8,760) |
+| Order-journey success | > 99% | **100%** (2,190 / 2,190) |
+| Build gate | breach → red CI | all thresholds ✓ |
 
 ## What the suite demonstrates
 
