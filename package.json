@@ -1,0 +1,19 @@
+{
+  "name": "k6-api-load-testing",
+  "version": "1.0.0",
+  "description": "Performance and load testing with k6 against a bundled API, with SLO-based thresholds that fail the build on regression.",
+  "scripts": {
+    "start": "node api/server.js",
+    "smoke": "k6 run scripts/smoke.js",
+    "load": "k6 run scripts/load.js"
+  },
+  "keywords": [
+    "sdet",
+    "k6",
+    "load-testing",
+    "performance-testing",
+    "slo"
+  ],
+  "author": "Akash Chauhan",
+  "license": "MIT"
+}

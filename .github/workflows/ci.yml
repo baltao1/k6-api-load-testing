@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Start the system-under-test
+        run: |
+          node api/server.js &
+          npx --yes wait-on http://localhost:3000/health
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Smoke test
+        run: k6 run scripts/smoke.js
+
+      - name: Load test (SLO-gated)
+        run: k6 run scripts/load.js
